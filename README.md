@@ -8,7 +8,7 @@ repo.
 | Plugin | What it gives you | Home repo | Min tool version |
 |--------|-------------------|-----------|------------------|
 | `grove-plugin` | The `grove-worktree-management` skill — command reference, safety rules, and deterministic helper scripts for [grove](https://github.com/lost-in-the/grove), the git worktree manager for tmux or [herdr](https://herdr.dev). | [`lost-in-the/grove`](https://github.com/lost-in-the/grove) → `skills/grove-worktree-management/` | grove **≥ 0.8.0**. herdr support and the `session` JSON field (named `tmux` before) need grove **≥ 0.11.0**; the skill's preflight checks the installed version. |
-| `woods-plugin` | Five guide skills (`woods-setup`, `woods-mcp-config`, `woods-investigate`, `woods-agent-enable`, `woods-diagnose`) for [woods](https://github.com/lost-in-the/woods): install and upgrade, MCP configuration, codebase investigation, repository agent enablement, and diagnosis. Optional hooks refresh the index and provide bounded context when the installed gem supports the required helpers. | [`lost-in-the/woods`](https://github.com/lost-in-the/woods) at `plugin/` | Base guide workflows: woods **2.0.0.beta1 or newer**. Newer helpers have separate capability requirements; prereleases must be pinned explicitly. |
+| `woods-plugin` | Seven guide skills (`woods-setup`, `woods-mcp-config`, `woods-map`, `woods-investigate`, `woods-agent-enable`, `woods-diagnose`, `woods-console-disable`) for [woods](https://github.com/lost-in-the/woods) and [woods-map](https://github.com/lost-in-the/woods-map): install and upgrade, MCP configuration, Woods Map mounting/auth/navigation, codebase investigation, repository agent enablement, diagnosis, and removed-Console cleanup. Optional hooks refresh the index and provide bounded context when the installed gem supports the required helpers. | [`lost-in-the/woods`](https://github.com/lost-in-the/woods) at `plugin/` | Base guide workflows: woods **2.0.0.beta1 or newer**. Woods 2.2 helpers need woods **≥ 2.2.0** and `woods-map` needs **woods-map ≥ 0.1.0**; prereleases must be pinned explicitly. |
 
 ## Install
 
@@ -47,20 +47,24 @@ The **Min tool version** column is the floor for the base guide workflows, not a
 promise that every optional helper exists in that version. For Woods, check the
 installed gem before enabling hooks or running newer executables. Refresh and
 context hooks have separate opt-ins; neither is enabled by installing the plugin.
-The [Woods hook guide](https://github.com/lost-in-the/woods/blob/v2.1.0/docs/CLIENT_HOOKS.md)
-and the skills identify each capability's required gem version. Woods 2.1 adds
-conservative constant-reference edges and expanded discovery; upgrading an
-existing 2.0 index requires one full extraction and validation. See the
-[2.1 upgrade notes](https://github.com/lost-in-the/woods/blob/v2.1.0/docs/UPGRADING_TO_2.md#updating-an-existing-20-installation-to-21).
+The [Woods hook guide](https://github.com/lost-in-the/woods/blob/v2.2.0/docs/CLIENT_HOOKS.md)
+and the skills identify each capability's required gem version. Woods 2.2 removes
+the Console MCP server (guided by `woods-console-disable` and
+[docs/CONSOLE_REMOVED.md](https://github.com/lost-in-the/woods/blob/v2.2.0/docs/CONSOLE_REMOVED.md)),
+adds the companion [Woods Map](https://github.com/lost-in-the/woods-map) browser
+explorer (`woods-map` skill, requires `woods-map >= 0.1.0` and `woods >= 2.2.0`),
+and requires one full extraction when upgrading an existing 2.1 index. See the
+[upgrade guide](https://github.com/lost-in-the/woods/blob/v2.2.0/docs/UPGRADING_TO_2.md).
 A plugin update does not update the gem or add these capabilities to an older gem.
 
-For Console users, the Woods plugin documents the
+For applications still on older lines with Console enabled, the Woods plugin
+retains guidance for the
 [2.0.1 maintenance patch](https://github.com/lost-in-the/woods/blob/v2.0.1/docs/CONSOLE_MCP_SETUP.md#read-policy-compatibility)
 and points applications remaining on 1.6 to the
 [1.6.4 guide](https://github.com/lost-in-the/woods/blob/v1.6.4/docs/CONSOLE_MCP_SETUP.md#read-policy-compatibility).
 Update the application's gem separately; updating the plugin does not patch its
-Console server. These maintenance releases do not provide the new Woods 2.1
-reference and discovery features. The base guide floor remains
+Console server. These maintenance releases do not provide Woods 2.1/2.2
+features or Woods Map support. The base guide floor remains
 `2.0.0.beta1`; newer capabilities keep their own installed-version checks.
 
 Raise the floor here when a base workflow requires a newer tool. For optional
@@ -82,7 +86,7 @@ The plugin *content* lives in the home repos, not here:
 - `grove-plugin` → `lost-in-the/grove` at `skills/grove-worktree-management/` (manifest at
   `.../.claude-plugin/plugin.json`; `SKILL.md` at the root loads as a single-skill plugin).
 - `woods-plugin` → `lost-in-the/woods` at `plugin/` (manifest at
-  `plugin/.claude-plugin/plugin.json`; five skills under `plugin/skills/` and hooks under `plugin/hooks/`).
+  `plugin/.claude-plugin/plugin.json`; seven skills under `plugin/skills/` and hooks under `plugin/hooks/`).
 
 ## Maintenance
 

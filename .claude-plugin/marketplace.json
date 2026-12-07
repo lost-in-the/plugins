@@ -3,7 +3,7 @@
   "owner": {
     "name": "lost-in-the"
   },
-  "description": "Claude Code plugin suite for the lost-in-the tools: grove (git worktree manager for tmux or herdr) and woods (Rails code-intelligence gem). Each plugin is a git-subdir reference into its home repo, so installs fetch only the skill subtree — not the whole codebase.",
+  "description": "Coding-agent plugin suite (Claude Code, Codex, Antigravity, Grok Build) for the lost-in-the tools: grove (git worktree manager for tmux or herdr) and woods (Rails code-intelligence gem). Each plugin is a git-subdir reference into its home repo, so installs fetch only the skill subtree — not the whole codebase.",
   "plugins": [
     {
       "name": "grove-plugin",
@@ -22,7 +22,7 @@
         "path": "plugin",
         "sha": "acbcd6b2b184c9eccc49adc16eb901046ce0f410"
       },
-      "description": "Woods and Woods Map guides for agents: setup and upgrade, MCP configuration, Woods Map mounting and navigation, codebase investigation, repository agent enablement, diagnosis, and removed-Console cleanup, plus optional edit-refresh and context hooks. Base guide workflows support woods 2.0.0.beta1 or newer; Woods Map guidance targets woods-map >= 0.1.0 with woods >= 2.2.0, and each skill checks installed capabilities before using newer helpers. Covers Woods 2.2 (Console MCP removed; woods-console-disable guides cleanup) while retaining version-specific Console compatibility for older lines. The plugin version is independent of the gem version."
+      "description": "Woods and Woods Map progressive-loading guides for coding agents (Claude Code, Codex, Antigravity, Grok Build): setup and upgrade, MCP configuration, Woods Map mounting and navigation, codebase investigation, repository agent enablement, diagnosis, and removed-Console cleanup, plus optional edit-refresh and context hooks. Base guide workflows support woods 2.0.0.beta1 or newer; Woods Map guidance targets woods-map >= 0.1.0 with woods >= 2.2.0, and each skill checks installed capabilities before using newer helpers. Covers Woods 2.2 (Console MCP removed; woods-console-disable guides cleanup) while retaining version-specific Console compatibility for older lines. The plugin version is independent of the gem version."
     }
   ]
 }

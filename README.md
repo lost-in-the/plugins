@@ -1,9 +1,9 @@
 # lost-in-the/plugins
 
-A Claude Code **marketplace suite** for the `lost-in-the` tools. It hosts multiple plugins from
-one place, each referencing its home repo's skill subtree via a **`git-subdir`** source — so
-installing a plugin fetches only the skill files (a sparse partial clone), not the entire tool
-repo.
+A coding-agent **marketplace suite** for the `lost-in-the` tools supporting **Claude Code**,
+**Codex**, **Antigravity**, and **Grok Build**. It hosts multiple plugins from one place, each
+referencing its home repo's skill subtree via a **`git-subdir`** source — so installing a plugin
+fetches only the skill files (a sparse partial clone), not the entire tool repo.
 
 | Plugin | What it gives you | Home repo | Min tool version |
 |--------|-------------------|-----------|------------------|
@@ -12,14 +12,41 @@ repo.
 
 ## Install
 
+### Claude Code
+
 ```bash
-# In Claude Code:
 /plugin marketplace add lost-in-the/plugins
 /plugin install grove-plugin@lost-in-the-plugins
 /plugin install woods-plugin@lost-in-the-plugins
 ```
 
 Update later with `/plugin update grove-plugin@lost-in-the-plugins` (same for `woods-plugin`).
+
+### Codex
+
+```bash
+codex plugin marketplace add https://github.com/lost-in-the/plugins.git
+```
+
+Or install `woods-plugin` from `.agents/plugins/marketplace.json` in the Codex Plugins Directory.
+
+### Antigravity
+
+Register `woods/plugin` (which ships a native root `plugin.json` beside `.claude-plugin/plugin.json`)
+via `agy plugin install` or your workspace/global `plugins.json` (`~/.gemini/config/plugins.json`).
+Skills load progressively: only `name` and `description` enter context until a skill activates,
+and deep runbooks under `references/` load on demand.
+
+### Grok Build
+
+```bash
+grok plugin marketplace add lost-in-the/plugins
+grok plugin install woods-plugin --trust
+```
+
+Grok Build natively reads `plugin.json`, `.claude-plugin/plugin.json`, and `skills/*/SKILL.md`.
+For MCP setup in Codex (`.codex/config.toml`), Antigravity (`mcp_config.json`), or Grok Build
+(`grok mcp add` / `.grok/config.toml`), see `woods-mcp-config`.
 
 ## Why a suite (and why it's lean)
 
@@ -76,7 +103,8 @@ Maintenance); the marketplace does not duplicate that changing version number.
 
 ```
 lost-in-the/plugins/
-├── .claude-plugin/marketplace.json   # grove-plugin + woods-plugin (git-subdir sources)
+├── .claude-plugin/marketplace.json   # Claude Code & Grok Build catalog (git-subdir sources)
+├── .agents/plugins/marketplace.json  # Codex / Agent Plugins 1.0 catalog (git-subdir sources)
 ├── README.md
 └── CONTRIBUTING.md                    # marketplace maintenance + the paired-PR rule
 ```
@@ -85,8 +113,10 @@ The plugin *content* lives in the home repos, not here:
 
 - `grove-plugin` → `lost-in-the/grove` at `skills/grove-worktree-management/` (manifest at
   `.../.claude-plugin/plugin.json`; `SKILL.md` at the root loads as a single-skill plugin).
-- `woods-plugin` → `lost-in-the/woods` at `plugin/` (manifest at
-  `plugin/.claude-plugin/plugin.json`; seven skills under `plugin/skills/` and hooks under `plugin/hooks/`).
+- `woods-plugin` → `lost-in-the/woods` at `plugin/` (manifests at
+  `plugin/plugin.json` and `plugin/.claude-plugin/plugin.json`; seven progressive-loading skills
+  under `plugin/skills/<name>/SKILL.md` with on-demand `references/*.md`, and opt-in hooks under
+  `plugin/hooks/`).
 
 ## Maintenance
 

@@ -45,7 +45,7 @@ grok plugin install woods-plugin --trust
 ```
 
 Grok Build natively reads `plugin.json`, `.claude-plugin/plugin.json`, and `skills/*/SKILL.md`.
-For MCP setup in Codex (`.codex/config.toml`), Antigravity (`mcp_config.json`), or Grok Build
+For MCP setup in Codex (`.codex/config.toml`), Antigravity (`.agents/mcp_config.json`), or Grok Build
 (`grok mcp add` / `.grok/config.toml`), see `woods-mcp-config`.
 
 ## Why a suite (and why it's lean)

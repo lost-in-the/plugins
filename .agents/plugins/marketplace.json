@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/marketplace.schema.json",
+  "name": "lost-in-the-plugins",
+  "owner": {
+    "name": "lost-in-the"
+  },
+  "plugins": [
+    {
+      "name": "grove-plugin",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/lost-in-the/grove.git",
+        "path": "skills/grove-worktree-management",
+        "ref": "main"
+      },
+      "description": "Grove worktree management skill: zero-friction git worktree workflows with tmux or herdr sessions, for AI agents and humans. Requires grove >= 0.8.0; herdr support needs grove >= 0.11.0, and the skill checks the installed version before using it.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "woods-plugin",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/lost-in-the/woods.git",
+        "path": "plugin",
+        "ref": "main"
+      },
+      "description": "Woods and Woods Map progressive-loading guides for coding agents (Claude Code, Codex, Antigravity, Grok Build): setup and upgrade, MCP configuration, Woods Map mounting and navigation, codebase investigation, repository agent enablement, diagnosis, and removed-Console cleanup, plus optional edit-refresh and context hooks. Base guide workflows support woods 2.0.0.beta1 or newer; Woods Map guidance targets woods-map >= 0.1.0 with woods >= 2.2.0, and each skill checks installed capabilities before using newer helpers. Covers Woods 2.2 (Console MCP removed; woods-console-disable guides cleanup) while retaining version-specific Console compatibility for older lines. The plugin version is independent of the gem version.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

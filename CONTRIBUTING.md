@@ -7,8 +7,9 @@ plugin *does* belong in its home repo, not here.
 
 ## What lives here
 
-- `.claude-plugin/marketplace.json` — the plugin list and their `git-subdir` sources.
-- `README.md` — install UX and the min-tool-version matrix.
+- `.claude-plugin/marketplace.json` — Claude Code & Grok Build catalog (`git-subdir` sources).
+- `.agents/plugins/marketplace.json` — Codex / Agent Plugins 1.0 catalog (`git-subdir` sources).
+- `README.md` — multi-harness install UX (Claude Code, Codex, Antigravity, Grok Build) and the min-tool-version matrix.
 
 ## The paired-PR rule (applies across all three repos)
 

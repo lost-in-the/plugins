@@ -5,6 +5,21 @@ content. The skills live in their home repos (`lost-in-the/grove`, `lost-in-the/
 referenced here via `git-subdir` sources. Keep that separation in mind: most changes to what a
 plugin *does* belong in its home repo, not here.
 
+## Scope and prior approval
+
+Read this guide and `README.md`, and search existing issues before starting.
+For nontrivial features, behavior changes, or architectural work, open an
+issue first and wait for maintainer agreement on scope before implementing.
+Small typo, wording, or documentation fixes can go directly to a focused PR.
+
+Keep **one problem per PR**. Do not mix unrelated cleanup, drive-by refactors,
+or formatting changes into a functional change. Required paired PRs remain
+focused on that same problem; this does not relax the paired-PR rule below.
+
+Never report suspected vulnerabilities in public issues, PRs, or discussions.
+Use [private vulnerability reporting](https://github.com/lost-in-the/plugins/security/advisories/new).
+Redact secrets, tokens, and personal data from reports and verification output.
+
 ## What lives here
 
 - `.claude-plugin/marketplace.json` — Claude Code & Grok Build catalog (`git-subdir` sources).
@@ -49,3 +64,14 @@ claude plugin validate /path/to/woods/plugin
 
 Also confirm `marketplace.json` is valid JSON and each `path` resolves in the referenced repo
 on the branch/ref the entry targets.
+
+## Pull request evidence
+
+Every PR must include the **exact verification commands**, **observed results**,
+**environment** (OS, architecture, runtime/tool versions), and **limitations or
+untested areas**. State explicitly which checks were not run; parsing a catalog
+as JSON does not verify installation or the referenced plugin's behavior.
+
+Issue and PR templates support human-driven triage and review; they do not
+imply automated processing or automatic approval. Maintainer capacity varies;
+opening a PR does not promise acceptance or a response timeline.
